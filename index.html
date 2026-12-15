@@ -445,7 +445,7 @@
       (p.reference.length ? '<div class="pf-blok"><h2>Co o mně říkají</h2>' + p.reference.map(function (r) {
         return '<div class="pf-ref"><p>„' + esc(r.text) + '“</p>' + (r.od || r.tel ? '<small>— ' + esc(r.od || '') + (r.tel ? (r.od ? ' · ' : '') + '<a href="tel:' + esc(String(r.tel).replace(/[^\d+]/g, '')) + '">' + esc(r.tel) + '</a>' : '') + '</small>' : '') + '</div>'; }).join('') + '</div>' : '') +
       (p.overeno ? '<div class="pf-over"><span>🛡️</span><span>' + esc(p.overeno) + '</span></div>' : '') +
-      '<div class="pf-cta"><b>Líbí se vám ' + esc(p.jmeno) + '?</b><p>Napište nám a domluvíme první schůzku.</p>' +
+      '<div class="pf-cta"><b>Máte dotaz nebo chcete domluvit hlídání?</b><p>Ozvěte se nám, rádi pomůžeme.</p>' +
         '<a href="mailto:' + esc(p.kontakt.email) + '?subject=' + encodeURIComponent('Chůva ' + p.jmeno) + '">✉️ Napsat nám</a>' + tel + '</div>' +
       '</div>';
   }

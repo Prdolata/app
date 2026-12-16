@@ -493,6 +493,7 @@
         (p.vyzadano && p.posledni ? '<div class="hint">Naposledy jsi poslala ' + esc(p.posledni) + ' – prosíme o novou verzi.</div>' : '') + '</div>' + badge + '</div>' +
       '<div class="akce"><label class="btn ' + (p.stav === 'chybi' ? '' : 'sec') + '">' + (p.stav === 'chybi' ? '⬆️ Nahrát' : '⬆️ Nahrát další') +
       '<input type="file" ' + (p.vice ? 'multiple' : '') + ' accept="image/*,application/pdf,.doc,.docx,.odt" style="display:none" onchange="nahraj(' + i + ', this.files)"></label>' + ruz + '</div>' +
+      (p.ruzovka ? '<div class="hint" style="margin-top:8px">📄 <a href="/ruzovka/prohlaseni-2027.pdf" target="_blank">Prázdný formulář (PDF)</a> · 👀 <a href="/ruzovka/vzor-2027.pdf" target="_blank">Vzor vyplnění</a><br>Vytiskni, vyplň podle vzoru, podepiš a vyfoť obě strany.</div>' : '') +
       '<div class="msg" id="s-' + i + '"></div></div>';
   }
 

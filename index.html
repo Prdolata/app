@@ -242,6 +242,7 @@
     if (v.druh === 'podklady') { document.title = 'Prďolata – podklady'; kresliPodklady(); }
     else if (v.druh === 'sos') { document.title = 'Prďolata – hlídání'; kresliSos(); }
     else if (v.druh === 'smlouva') { document.title = 'Prďolata – smlouva o hlídání'; kresliSmlouvu(); }
+    else if (v.druh === 'ukonceni') { document.title = 'Prďolata – dohoda o ukončení DPP'; kresliUkonceni(); }
     else if (v.druh === 'hlidani') { document.title = 'Moje hlídání – Prďolata'; kresliHlidani(); }
     else if (v.druh === 'profil') { document.title = S.jmeno + ' – chůva Prďolata'; kresliProfil(); }
   }
@@ -663,13 +664,37 @@
   }
 
   function podepsat() {
+    var uk = S && S.konec !== undefined;   // dohoda o ukončení DPP (chůva, tykání)
     var souhlas = $('souhlas').checked, jmeno = $('jmeno').value;
     $('msg').textContent = '';
-    if (!souhlas) { $('msg').textContent = 'Zaškrtněte prosím souhlas se smlouvou.'; return; }
+    if (!souhlas) { $('msg').textContent = uk ? 'Zaškrtni prosím souhlas s dohodou.' : 'Zaškrtněte prosím souhlas se smlouvou.'; return; }
     $('btn').disabled = true; $('btn').textContent = 'Podepisuji…';
     api('podepsat', { jmeno: jmeno, souhlas: true, zarizeni: navigator.userAgent })
-      .then(function (v) { S = v.data; kresliSmlouvu(); window.scrollTo(0, 0); })
-      .catch(function (e) { $('btn').disabled = false; $('btn').textContent = '✍️ Podepsat smlouvu'; $('msg').textContent = e.message; });
+      .then(function (v) { S = v.data; if (uk) kresliUkonceni(); else kresliSmlouvu(); window.scrollTo(0, 0); })
+      .catch(function (e) { $('btn').disabled = false; $('btn').textContent = uk ? '✍️ Podepsat dohodu' : '✍️ Podepsat smlouvu'; $('msg').textContent = e.message; });
+  }
+
+  /* ═══════════ DOHODA O UKONČENÍ DPP (chůva) ═══════════ */
+  function kresliUkonceni() {
+    if (S.stav === 'chyba') { $('app').innerHTML = '<div class="stav s-off">' + esc(S.chyba) + '</div>'; return; }
+    if (S.stav === 'podepsano') {
+      $('app').innerHTML = '<h1 class="stred">Dohoda je podepsaná ✅</h1>' +
+        '<div class="stav s-ok">Podepsal(a): <b>' + esc(S.podepsal) + '</b><br>Kdy: ' + esc(S.podepsano) +
+        '<br><br>Poslední den spolupráce: <b>' + esc(S.konec) + '</b>. Podepsanou dohodu ti pošleme e-mailem (obvykle do 15 minut). Díky za všechno!</div>';
+      return;
+    }
+    $('app').innerHTML =
+      '<h1 class="stred">Dohoda o ukončení DPP</h1>' +
+      '<div class="card"><div class="hint" style="margin-bottom:10px">Přečti si prosím dohodu. Stejný text máš i v příloze e-mailu jako PDF.</div>' +
+      '<div class="smlouva"><p class="titul">DOHODA o ukončení dohody o provedení práce</p>' + S.odstavce.map(function (o) { return '<p class="text">' + esc(o) + '</p>'; }).join('') + '</div></div>' +
+      '<div class="card">' +
+      '<label class="f" for="jmeno" style="font-size:15px">Tvoje jméno a příjmení</label>' +
+      '<input type="text" id="jmeno" class="velky-vstup" autocomplete="name" value="' + esc(S.jmeno) + '">' +
+      '<label class="souhlas"><input type="checkbox" id="souhlas"><span>Přečetla jsem si dohodu, souhlasím s jejím obsahem a podepisuji ji elektronicky. ' +
+      'Podpis se váže k e-mailu <b>' + esc(S.email) + '</b>, na který přišel tento odkaz.</span></label>' +
+      '<button class="podepsat" id="btn" type="button" onclick="podepsat()">✍️ Podepsat dohodu</button>' +
+      '<div id="msg" class="chyba" style="margin-top:10px"></div>' +
+      '<div class="hint" style="margin-top:12px">K dohodě se uloží tvoje jméno, datum a čas podpisu, e-mail a otisk textu. Podepsanou dohodu ti pošleme e-mailem.</div></div>';
   }
 </script>
 </body>
